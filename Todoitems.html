@@ -1,0 +1,102 @@
+<html lang="en">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToDoList</title>
+  </head>
+  <body>
+    <form id="todoForm">
+      <label>To Do Title:</label>
+      <input type="text" id="title" placeholder="Enter name" required ><br >
+
+      <label>To Do Description:</label>
+      <input type="text" id="description" placeholder="Enter Description" required><br >
+
+      <label>To Do Posted Date:</label>
+      <input type="date" id="posdate" required><br>
+
+      <label>To Do Target Date:</label>
+      <input type="date" id="tardate" required><br>
+
+      <label>Status:</label>
+      <select id="status" disabled>
+        <option value="pending" selected>Pending</option>
+        <option>InProgress</option>
+        <option>Completed</option>
+        <option>Restart</option>
+      </select><br>
+
+      <label>Action:</label>
+      <input type="text" id="action" required><br>
+
+      <button id="submit">ADD</button>
+      <button type="reset" id="reset">RESET</button>
+    </form>
+
+    <table id="todotable">
+      <thead>
+        <tr id="tableHead">
+          <th>Title</th>
+          <th>Description</th>
+          <th>Posted Date</th>
+          <th>Target Date</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+
+    <script>
+      const form = document.getElementById("todoForm");
+      const table = document.getElementById("todotable");
+      const tableBody = table.getElementsByTagName("tbody")[0];
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+
+        const title = document.getElementById("title").value;
+        const description = document.getElementById("description").value;
+        const posdate = document.getElementById("posdate").value;
+        const tardate = document.getElementById("tardate").value;
+        const status = document.getElementById("status").value;
+        const action = document.getElementById("action").value;
+
+        if (table.style.display === "none") {
+          table.style.display = "table";
+        }
+
+        const row = document.createElement("tr");
+
+        const cellTitle = document.createElement("td");
+        cellTitle.textContent = title;
+
+        const cellDescription = document.createElement("td");
+        cellDescription.textContent = description;
+
+        const cellPosDate = document.createElement("td");
+        cellPosDate.textContent = posdate;
+
+        const cellTarDate = document.createElement("td");
+        cellTarDate.textContent = tardate;
+
+        const cellStatus = document.createElement("td");
+        cellStatus.textContent = status;
+
+        const cellAction = document.createElement("td");
+        cellAction.textContent = action;
+
+        row.appendChild(cellTitle);
+        row.appendChild(cellDescription);
+        row.appendChild(cellPosDate);
+        row.appendChild(cellTarDate);
+        row.appendChild(cellStatus);
+        row.appendChild(cellAction);
+
+        tableBody.appendChild(row);
+
+        form.reset();
+      });
+    </script>
+  </body>
+</html>
